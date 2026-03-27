@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PumpSelection</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="grid-top">
+      <div class="card hero">
+        <div class="brand">EduProc</div>
+        <h1>Pump selection using pump curve and system curve</h1>
+        <div class="sub">The model can be used in education to estimate the operating point by combining the pump curve with the system curve.</div>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="card side">
+        <div class="metric">
+          <div class="label">Operating point head</div>
+          <div><span class="value" id="heroHead">35.56</span> <span class="unit">mVP</span></div>
+        </div>
+        <div class="metric">
+          <div class="label">Model status</div>
+          <div class="badge" id="statusBadge">Operating point found</div>
+        </div>
+        <div class="source">Excel-aligned model rebuilt as a clean static single-page site. Limits match the current Excel version.</div>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <div class="card section">
+        <div class="section-title">Inputs</div>
+        <div class="inputs">
+          <div class="input-card">
+            <div class="input-top">
+              <div class="input-name">Static head</div>
+              <div class="input-unit">mVP</div>
+            </div>
+            <div class="input-bottom">
+              <input id="staticHead" type="range" min="0" max="30" step="1" value="25" />
+              <input id="staticHeadNum" type="number" min="0" max="30" step="1" value="25" />
+            </div>
+          </div>
+
+          <div class="input-card">
+            <div class="input-top">
+              <div class="input-name">Outlet diameter</div>
+              <div class="input-unit">mm</div>
+            </div>
+            <div class="input-bottom">
+              <input id="pipeDiameter" type="range" min="50" max="90" step="1" value="85" />
+              <input id="pipeDiameterNum" type="number" min="50" max="90" step="1" value="85" />
+            </div>
+          </div>
+
+          <div class="input-card">
+            <div class="input-top">
+              <div class="input-name">Impeller diameter</div>
+              <div class="input-unit">mm</div>
+            </div>
+            <div class="input-bottom">
+              <input id="pumpDiameter" type="range" min="165" max="220" step="1" value="200" />
+              <input id="pumpDiameterNum" type="number" min="165" max="220" step="1" value="200" />
+            </div>
+          </div>
+
+          <div class="input-card">
+            <div class="input-top">
+              <div class="input-name">Interpretation</div>
+              <div class="input-unit">note</div>
+            </div>
+            <div class="footnote" style="margin-top:0">Outlet diameter can be interpret as the valve opening.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="section-title">Results</div>
+        <div class="chart-card">
+          <canvas id="chart"></canvas>
+        </div>
+
+        <div class="results">
+          <div class="result-card">
+            <div class="label">Flow rate</div>
+            <div class="big"><span id="flowVal">94</span> <span style="font-size:18px">m³/h</span></div>
+          </div>
+          <div class="result-card">
+            <div class="label">Power</div>
+            <div class="big"><span id="powerVal">15.18</span> <span style="font-size:18px">kW</span></div>
+          </div>
+          <div class="result-card">
+            <div class="label">Operating point</div>
+            <div class="badge" id="resultBadge">Valid operating point</div>
+          </div>
+          <div class="result-card full">
+            <div class="label">Head</div>
+            <div class="big"><span id="headVal">35.56</span> <span style="font-size:18px">mVP</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
